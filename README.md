@@ -210,3 +210,12 @@ Question 5:
     | Stored in Docker's storage location	| Stored at a specified host path |
     | Suitable for persistent application data	| Suitable for development |
     | Easier to manage	| Gives direct access to host files |
+
+    <img width="1918" height="342" alt="image" src="https://github.com/user-attachments/assets/92c41779-de23-4601-aea5-2cc6b3298000" />
+
+    <img width="1918" height="237" alt="image" src="https://github.com/user-attachments/assets/cf79c366-5d79-4ade-be84-02c83098e01b" />
+
+    <img width="1918" height="501" alt="image" src="https://github.com/user-attachments/assets/c53cd239-b9ed-4e2c-bcd4-5973c3ca4e03" />
+
+Question 6:
+
