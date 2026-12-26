@@ -93,5 +93,6 @@ Question 2:
    <img width="1812" height="848" alt="image" src="https://github.com/user-attachments/assets/7ca54d9d-2df4-4e1d-a9c0-614a8dbc5dcc" />
    <img width="1875" height="958" alt="image" src="https://github.com/user-attachments/assets/c1a99401-be71-47bb-b7d2-161f1949ca2c" />
    <img width="1915" height="935" alt="image" src="https://github.com/user-attachments/assets/a65f960c-e2e2-4747-8b7c-0ff4791f370b" />
+   <img width="1918" height="636" alt="image" src="https://github.com/user-attachments/assets/25e57b40-9d0f-400a-8b3d-f0270febc8ac" />
 
 
