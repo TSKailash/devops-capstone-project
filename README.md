@@ -112,9 +112,9 @@ Question 3:
    DIGEST=$(docker image inspect python:3.12-slim --format '{{index .RepoDigests 0}}')
    docker pull "$DIGEST"
    ```
-4. The latest tag does not necessarily mean the newest stable or safest version.\
+4. The latest tag does not necessarily mean the newest stable or safest version.
 
-   Its main problem is that it can point to different image versions over time.\
+   Its main problem is that it can point to different image versions over time.
    
    For example:
    - Today, latest may point to version 1.
@@ -125,3 +125,38 @@ Question 3:
    <img width="1386" height="732" alt="image" src="https://github.com/user-attachments/assets/ede9feb9-b699-4f39-89f4-9c3ea4e3d301" />
    <img width="1918" height="157" alt="image" src="https://github.com/user-attachments/assets/8200a89a-5952-477f-a1c7-8d65da2257bf" />
 
+Question 4:
+1. Dockerfile
+   <img width="660" height="517" alt="image" src="https://github.com/user-attachments/assets/127f5790-f16f-405d-8206-eb4300989151" />
+2. .dockerignore file
+   <img width="793" height="123" alt="image" src="https://github.com/user-attachments/assets/e1be5f13-1785-45a1-945a-0c56f9464aa6" />
+3. Building the application
+   ```
+   docker build -t hello-app:v1 .
+   ```
+4. Running the application
+   ```
+   docker run -d --name hello-v1 -p 5000:5000 hello-app:v1
+   ```
+5. Testing the application
+   ```
+   curl http://localhost:5000
+   ```
+6. Building the next version
+   ```
+   docker build -t hello-app:v2 .
+   ```
+7. Tagging the application
+   ```
+   docker tag hello-app:v2 kailashts/hello-app:v2
+   ```
+8. Pusshing the application
+   ```
+   docker push kailashts/hello-app:v2
+   ```
+<img width="1918" height="462" alt="image" src="https://github.com/user-attachments/assets/38e65dc2-2955-4a77-a6ca-1f5b09db1e2f" />
+<img width="1918" height="103" alt="image" src="https://github.com/user-attachments/assets/19034b6c-5b45-4eb7-8020-ab378d4f8ed0" />
+<img width="1918" height="693" alt="image" src="https://github.com/user-attachments/assets/290e848a-a485-4835-9703-a81ea0020e24" />
+
+Docker hub link:
+[Hello-app](https://hub.docker.com/r/kailashts/hello-app)
