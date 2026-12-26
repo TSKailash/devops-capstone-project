@@ -398,4 +398,61 @@ Question 9:
     <img width="1918" height="645" alt="image" src="https://github.com/user-attachments/assets/5ea8a2ce-8aef-4531-a9e3-2e0d47134aae" />
     <img width="1918" height="398" alt="image" src="https://github.com/user-attachments/assets/a3f21ffe-37e1-4eac-b695-5f178d3de0ae" />
 
+    App respomse
+    <img width="1918" height="966" alt="image" src="https://github.com/user-attachments/assets/93301a85-d3b5-44d2-b072-b8c7b568e751" />
+    <img width="1918" height="192" alt="image" src="https://github.com/user-attachments/assets/205355dc-a370-465a-bc41-1c5060f14c27" />
+
+Question 10:
+1. Create PVC file inside kubernetes directory
+   ```
+   cd kubernetes
+   nano pvc.yaml
+   ```
+   <img width="1147" height="327" alt="image" src="https://github.com/user-attachments/assets/4ea18807-4b9b-482f-b472-7ad1f375f997" />
+
+2. Apply PVC and verify
+   ```
+   kubectl apply -f pvc.yaml
+   kubectl get pvc -n capstone
+   ```
+3. Scale deployment to one replica
+   ```
+   kubectl scale deployment hello-app --replicas=1 -n capstone
+   ```
+4. Update deployment.yaml by making it use the DATA_DIR /data volume
+
+5. Create config map
+   ```
+   echo "This is Kubernetes ConfigMap data" > config.txt
+   kubectl create configmap hello-config --from-file=config.txt -n capstone
+   kubectl get configmaps -n capstone
+   ```
+6. Apply modified deployement
+   ```
+   kubectl apply -f deployment.yaml
+   kubectl rollout status deployment/hello-app -n capstone
+   ```
+7. Test persistent storage
+   ```
+   kubectl get pods -n capstone
+   curl httpcurl http://127.0.0.1:8080
+   ```
+   We can see Hello from DOCKER version 2! Visits: 46\
+
+   Now delete the pod
+   ```
+   kubectl delete pod hello-app-6b78fd5646-gm47p -n capstone
+   kubectl get pods -n capstone
+   ```
+   Now wait for replacement and test again\
+   The visit count should continue from the previous value because /data is mounted using the PVC.
+
+8. emptyDir vs PersistentVolumeClaim
+
+   | emptyDir | PersistentVolumeClaim |
+   | --- | --- |
+| Temporary storage	| Persistent storage |
+| Created when a pod starts |	Requests storage from a PersistentVolume |
+| Deleted when the pod is removed |	Data can survive pod deletion 
+| Shared between containers in the same pod | Can be used by pods according to access mode |
    
