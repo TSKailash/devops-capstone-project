@@ -218,4 +218,46 @@ Question 5:
     <img width="1918" height="501" alt="image" src="https://github.com/user-attachments/assets/c53cd239-b9ed-4e2c-bcd4-5973c3ca4e03" />
 
 Question 6:
+1. Create a custom bridge network
+   ```
+   docker network create hello-net
+   ```
+2. Run the application using the created network
+   ```
+   docker run -d --name web1 --network hello-net hello-app:v2
+   ```
+3. Run the second application container
+   ```
+   docker run -d --name web2 --network hello-net hello-app:v2
+   ```
+4. Access web1 from web2
+   ```
+   docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
+   ```
+5. Stop and remove the containers
+   ```
+   docker rm -f web1 web2
+   ```
+6. Create both containers from default network
+   ```
+   docker run -d --name web1 hello-app:v2
+   docker run -d --name web2 hello-app:v2
+   ```
+7. Trying accessing web1 from web 2
+   ```
+   docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
+   ```
+   This command won't pass
+8. Inspecting hello-net
+   ```
+   docker network inspect hello-net
+   ```
+
+Explanation on why name resolution failed on default bridge:
+ - Docker's default bridge network does not provide automatic container-name DNS resolution in the same way as user-defined bridge networks.
+ - User-defined bridge networks provide automatic DNS resolution, allowing containers to communicate using their container names.
+
+<img width="1918" height="383" alt="image" src="https://github.com/user-attachments/assets/544b7ddc-9ece-4a0e-99d7-b79ea550f804" />
+
+<img width="1918" height="957" alt="image" src="https://github.com/user-attachments/assets/575c6fe1-1995-43dd-be75-a552c4622b37" />
 
