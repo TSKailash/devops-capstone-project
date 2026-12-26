@@ -86,7 +86,7 @@ Question 2:
 5. Difference between Image and Container\
    A Docker image is a read-only template containing the application code, dependencies and instructions required to run an application.\
    A container is a running instance of a Docker image. It provides an isolated environment where the application executes.\
-   Example:\
+   Example:
    - Image: Nginx image.
    - Container: A running Nginx server created from that image.
 
@@ -95,4 +95,33 @@ Question 2:
    <img width="1915" height="935" alt="image" src="https://github.com/user-attachments/assets/a65f960c-e2e2-4747-8b7c-0ff4791f370b" />
    <img width="1918" height="636" alt="image" src="https://github.com/user-attachments/assets/25e57b40-9d0f-400a-8b3d-f0270febc8ac" />
 
+Question 3:
+1. To pull python slim image and nginx image
+   ```
+   docker pull python:3.12-slim
+   docker pull nginx:alpine
+   ```
+2. To pull python image and compare the size
+   ```
+   docker pull python:3.12
+   docker images
+   ```
+3. Show image digest
+   ```
+   docker image inspect python:3.12-slim --format '{{index .RepoDigests 0}}'
+   DIGEST=$(docker image inspect python:3.12-slim --format '{{index .RepoDigests 0}}')
+   docker pull "$DIGEST"
+   ```
+4. The latest tag does not necessarily mean the newest stable or safest version.\
+
+   Its main problem is that it can point to different image versions over time.\
+   
+   For example:
+   - Today, latest may point to version 1.
+   - Tomorrow, it may point to version 2.
+   - The new version may introduce bugs or compatibility issues.
+   Therefore, production environments should use specific version tags or image digests to ensure consistent deployments.
+
+   <img width="1386" height="732" alt="image" src="https://github.com/user-attachments/assets/ede9feb9-b699-4f39-89f4-9c3ea4e3d301" />
+   <img width="1918" height="157" alt="image" src="https://github.com/user-attachments/assets/8200a89a-5952-477f-a1c7-8d65da2257bf" />
 
