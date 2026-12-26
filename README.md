@@ -458,5 +458,52 @@ Question 10:
 
    <img width="1918" height="606" alt="image" src="https://github.com/user-attachments/assets/b10f6afe-7b33-4393-8c5f-58e242283947" />
 
+Question 11:
+1. Create ansible directory
+   ```
+   mkdir ansible
+   cd ansible
+   ```
+2. Create required files
+   ```
+   touch inventory deploy.yml
+   ```
+3. Add the contents in inventory
+   <img width="968" height="91" alt="image" src="https://github.com/user-attachments/assets/b518bd27-fbd3-4241-bdb1-2757b5d0442e" />
+4. Add the contents to deploy.yml
+   <img width="742" height="938" alt="image" src="https://github.com/user-attachments/assets/24c7eb5e-476d-451c-bf29-f93478dbc275" />
+5. Install required Ansible collection
+   ```
+   ansible-galaxy collection install community.docker
+   ```
+6. Run the playbook
+   ```
+   ansible-playbook -i inventory deploy.yml --ask-become-pass
+   ```
+7. Test the application
+   ```
+   curl http://localhost:5002
+   ```
+8. Run the playbook again
+   ```
+   ansible-playbook -i inventory deploy.yml --ask-become-pass
+   ```
+   We should see changed=0 because it doesn't make unnecessary changes
+9. What is Ansible?
+    Ansible is an automation tool used to configure servers and deploy applications.
+   
+   It uses YAML playbooks to define tasks such as:
+   - Installing packages.
+   - Creating directories.
+   - Copying files.
+   - Building Docker images.
+   - Starting containers.
+   It helps automate repetitive tasks and maintain consistent environments.
+
+   Initialization and first running of playbook
+   <img width="1918" height="958" alt="image" src="https://github.com/user-attachments/assets/58cbd1df-e734-492f-8b0f-c282308546cc" />
+
+   Testing and second time running of playbook
+   <img width="1918" height="626" alt="image" src="https://github.com/user-attachments/assets/8f65498a-e602-4f46-9b66-442dc31d4c89" />
 
    
