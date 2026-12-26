@@ -160,3 +160,53 @@ Question 4:
 
 Docker hub link:
 [Hello-app](https://hub.docker.com/r/kailashts/hello-app)
+
+Question 5:
+1. Create a named volume hello-data
+   ```
+   docker volume create hello-data
+   ```
+2. Run the application with volume
+   ```
+   docker run -d --name volume-test1 -p 5004:5000 -v hello-data:/data hello-app:v2
+   ```
+3. Calling the application 5 times
+   ```
+   curl http://localhost:5004
+   curl http://localhost:5004
+   curl http://localhost:5004
+   curl http://localhost:5004
+   curl http://localhost:5004
+   ```
+4. Remove the container
+   ```
+   docker stop volume-test1
+   docker rm volume-test1
+   ```
+5. Create another with same volume
+   ```
+   docker run -d --name volume-test2 -p 5004:5000 -v hello-data:/data hello-app:v2
+   ```
+6. Call the application
+   ```
+   curl http://localhost:5004
+   ```
+   The count should continue from the previous removed container
+7. Inspect the volume
+   ```
+   docker volume inspect hello-data
+   ```
+8. Test bind mount
+   ```
+   echo "Hello from host machine" > host-file.txt
+   docker run --rm -v "$(pwd)":/app -w /app python:3.12-slim
+   cat host-file.txt
+   ```
+9. Update the host message and run the same run command. Now we will get the updated message
+10. Comparision of Named volume and Bind Mount
+    | Named Volume |	Bind Mount |
+    | --- | --- |
+    | Managed by Docker	| Managed by the user |
+    | Stored in Docker's storage location	| Stored at a specified host path |
+    | Suitable for persistent application data	| Suitable for development |
+    | Easier to manage	| Gives direct access to host files |
