@@ -293,4 +293,38 @@ Question 7:
    Response from both services:
    <img width="1918" height="77" alt="image" src="https://github.com/user-attachments/assets/ac0566f5-7ab7-440c-aed3-cc7ce12fea5b" />
 
+Question 8:
+1. Start Minikube
+   ```
+   minikube start --driver=docker
+   ```
+2. Show cluster information
+   ```
+   kubectl cluster-info
+   ```
+3. Show nodes and system pods
+   ```
+   kubectl get nodes
+   kubectl get pods -n kube-system
+   ```
+4. Create namespace named capstone
+   ```
+   kubectl create namespace capstone
+   ```
+5. Load Docker image into Minikube
+   ```
+   minikube image load hello-app:v2
+   minikube image ls
+   ```
+6. Explanation: Kubernetes Components
+1. API Server\
+The API Server is the main entry point for Kubernetes. It receives and processes requests from users and other components.
 
+2. Scheduler\
+The Scheduler decides which worker node should run a newly created pod.
+
+3. etcd\
+etcd is a distributed key-value store that maintains Kubernetes cluster configuration and state.
+
+4. Kubelet\
+Kubelet runs on each worker node and ensures that the containers specified in pod definitions are running properly.
