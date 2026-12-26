@@ -336,3 +336,66 @@ Question 8:
    Loading the app to minikube and verification
    <img width="1918" height="348" alt="image" src="https://github.com/user-attachments/assets/f0f2486d-ad2b-4d28-aac0-afca99cadb10" />
 
+Question 9:
+1. Create kubernetes directory
+   ```
+   mkdir -p kubernetes
+   cd kubernetes
+   ```
+2. Create deployment.yaml
+   ```
+   vim deployement.yaml
+   ```
+   <img width="1775" height="937" alt="image" src="https://github.com/user-attachments/assets/454c01c7-20ef-4499-ae8f-9b9cb31b41a3" />
+3. Apply deployement and verify
+   ```
+   kubectl apply -f deployment.yaml
+   kubectl get deployments -n capstone
+   ```
+4. Show pods
+   ```
+   kubectl get pods -n capstone
+   ```
+5. Create service.yaml
+   <img width="765" height="372" alt="image" src="https://github.com/user-attachments/assets/f5be58ae-df22-40a9-90ef-8184a9490223" />
+6. Apply and verify service
+   ```
+   kubectl apply -f service.yaml
+   kubectl get services -n capstone
+   ```
+7. Open application
+   ```
+   minikube service hello-service -n capstone
+   ```
+8. Scale to 4 replicas
+   ```
+   kubectl scale deployment hello-app --replicas=4 -n capstone
+   kubectl get pods -n capstone
+   ```
+9. Delete one pod
+    ```
+    kubectl get pods -n capstone
+    kubectl delete pod hello-app-77f55ddcd6-d5wsn -n capstone
+    ```
+10. Verify again with the same command. The deleted pod will be replaced by another new pod which is automatically created
+11. Perform rollout update
+    ```
+    docker build -t hello-app:v3 .
+    minikube image load hello-app:v3
+    kubectl set image deployment/hello-app hello-app=hello-app:v3 -n capstone
+    kubectl rollout status deployment/hello-app -n capstone
+    kubectl rollout history deployment/hello-app -n capstone
+    kubectl rollout undo deployment/hello-app -n capstone
+    kubectl rollout status deployment/hello-app -n capstone
+    kubectl describe deployment hello-app -n capstone
+    ```
+
+    <img width="1911" height="697" alt="image" src="https://github.com/user-attachments/assets/515436e3-b06a-42c6-a650-ebb01a47e202" />
+    Scaling
+    <img width="1918" height="563" alt="image" src="https://github.com/user-attachments/assets/ae19cb57-53d4-455c-bfa0-640e3d1d7e88" />
+
+    Performing rollout update
+    <img width="1918" height="645" alt="image" src="https://github.com/user-attachments/assets/5ea8a2ce-8aef-4531-a9e3-2e0d47134aae" />
+    <img width="1918" height="398" alt="image" src="https://github.com/user-attachments/assets/a3f21ffe-37e1-4eac-b695-5f178d3de0ae" />
+
+   
