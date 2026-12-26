@@ -506,4 +506,210 @@ Question 11:
    Testing and second time running of playbook
    <img width="1918" height="626" alt="image" src="https://github.com/user-attachments/assets/8f65498a-e602-4f46-9b66-442dc31d4c89" />
 
+Question 12:
+1. Start jenkins and install python in it
+   ```
+   docker start jenkins
+   apt-get install -y python3 python3-venv python3-pip git curl
+   ```
+2. Add test_app.py
+   <img width="1278" height="347" alt="image" src="https://github.com/user-attachments/assets/644c78fa-4677-4345-8fc6-b99f2e7a58bc" />
+3. Add Jenkinsfile
+   <img width="1918" height="955" alt="image" src="https://github.com/user-attachments/assets/aaa9b764-7bab-448c-9d36-9e9f5a116851" />
+   <img width="1915" height="836" alt="image" src="https://github.com/user-attachments/assets/0166c082-583e-4726-822c-34029500b498" />
+4. Add all the files to github
+   <img width="1440" height="846" alt="image" src="https://github.com/user-attachments/assets/aef9518a-0e76-4beb-a2d8-539e63ce8930" />
+   <img width="1888" height="231" alt="image" src="https://github.com/user-attachments/assets/2d21dc47-dc61-4863-acd1-12d625507321" />
+5. Go to jenkins dashboard and create a new pipeline. Then link the repository using the repository url.
+6. Click the build now button and wait for it to finish
+   ```
+   Started by user Kailash T S
+
+   Obtained Jenkinsfile from git https://github.com/TSKailash/devops-capstone-project.git
+   [Pipeline] Start of Pipeline
+   [Pipeline] node
+   Running on Jenkins
+    in /var/jenkins_home/workspace/devops-capstone-pipeline
+   [Pipeline] {
+   [Pipeline] stage
+   [Pipeline] { (Declarative: Checkout SCM)
+   [Pipeline] checkout
+   Selected Git installation does not exist. Using Default
+   The recommended git tool is: NONE
+   No credentials specified
+   Cloning the remote Git repository
+   Cloning repository https://github.com/TSKailash/devops-capstone-project.git
+    > git init /var/jenkins_home/workspace/devops-capstone-pipeline # timeout=10
+   Fetching upstream changes from https://github.com/TSKailash/devops-capstone-project.git
+    > git --version # timeout=10
+    > git --version # 'git version 2.47.3'
+    > git fetch --tags --force --progress -- https://github.com/TSKailash/devops-capstone-project.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+    > git config remote.origin.url https://github.com/TSKailash/devops-capstone-project.git # timeout=10
+    > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+   Avoid second fetch
+    > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+   Checking out Revision c1b1bc3070d6874df067fffdb7cb69c4f8bf362a (refs/remotes/origin/main)
+    > git config core.sparsecheckout # timeout=10
+    > git checkout -f c1b1bc3070d6874df067fffdb7cb69c4f8bf362a # timeout=10
+   Commit message: "Add Jenkins pipeline and application tests"
+   First time build. Skipping changelog.
+   [Pipeline] }
+   [Pipeline] // stage
+   [Pipeline] withEnv
+   [Pipeline] {
+   [Pipeline] withEnv
+   [Pipeline] {
+   [Pipeline] stage
+   [Pipeline] { (Checkout)
+   [Pipeline] echo
+   Checking out source code
+   [Pipeline] checkout
+   Selected Git installation does not exist. Using Default
+   The recommended git tool is: NONE
+   No credentials specified
+    > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/devops-capstone-pipeline/.git # timeout=10
+   Fetching changes from the remote Git repository
+    > git config remote.origin.url https://github.com/TSKailash/devops-capstone-project.git # timeout=10
+   Fetching upstream changes from https://github.com/TSKailash/devops-capstone-project.git
+    > git --version # timeout=10
+    > git --version # 'git version 2.47.3'
+    > git fetch --tags --force --progress -- https://github.com/TSKailash/devops-capstone-project.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+    > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+   Checking out Revision c1b1bc3070d6874df067fffdb7cb69c4f8bf362a (refs/remotes/origin/main)
+    > git config core.sparsecheckout # timeout=10
+    > git checkout -f c1b1bc3070d6874df067fffdb7cb69c4f8bf362a # timeout=10
+   Commit message: "Add Jenkins pipeline and application tests"
+   [Pipeline] }
+   [Pipeline] // stage
+   [Pipeline] stage
+   [Pipeline] { (Setup)
+   [Pipeline] echo
+   Setting up Python environment
+   [Pipeline] sh
+   + python3 -m venv .venv
+   + .venv/bin/pip install -r requirements.txt
+   Collecting flask (from -r requirements.txt (line 1))
+     Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+   Collecting blinker>=1.9.0 (from flask->-r requirements.txt (line 1))
+     Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+   Collecting click>=8.1.3 (from flask->-r requirements.txt (line 1))
+     Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+   Collecting itsdangerous>=2.2.0 (from flask->-r requirements.txt (line 1))
+     Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+   Collecting jinja2>=3.1.2 (from flask->-r requirements.txt (line 1))
+     Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+   Collecting markupsafe>=2.1.1 (from flask->-r requirements.txt (line 1))
+     Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+   Collecting werkzeug>=3.1.0 (from flask->-r requirements.txt (line 1))
+     Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+   Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+   Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+   Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+   Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+   Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+   Installing collected packages: markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, flask
+   
+   Successfully installed blinker-1.9.0 click-8.5.1 flask-3.1.3 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 werkzeug-3.1.9
+   + .venv/bin/pip install pytest
+   Collecting pytest
+     Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+   Collecting iniconfig>=2 (from pytest)
+     Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+   Collecting packaging>=24 (from pytest)
+     Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+   Collecting pluggy<2,>=1.6 (from pytest)
+     Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+   Collecting pygments>=2.15 (from pytest)
+     Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+   Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+   Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+   Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+   Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 5.4 MB/s eta 0:00:00
+   Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
+   
+   Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0
+   [Pipeline] }
+   [Pipeline] // stage
+   [Pipeline] stage
+   [Pipeline] { (Test)
+   [Pipeline] echo
+   Running application tests
+   [Pipeline] sh
+   + .venv/bin/pytest -v
+   ============================= test session starts ==============================
+   platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /var/jenkins_home/workspace/devops-capstone-pipeline/.venv/bin/python3
+   cachedir: .pytest_cache
+   rootdir: /var/jenkins_home/workspace/devops-capstone-pipeline
+   collecting ... collected 1 item
+   
+   test_app.py::test_home_route PASSED                                      [100%]
+   
+   ============================== 1 passed in 0.26s ===============================
+   [Pipeline] }
+   [Pipeline] // stage
+   [Pipeline] stage
+   [Pipeline] { (Deploy)
+   [Pipeline] echo
+   Deploying Flask application
+   [Pipeline] sh
+   + mkdir -p /var/jenkins_home/workspace/devops-capstone-pipeline/jenkins-data
+   + [ -f /var/jenkins_home/workspace/devops-capstone-pipeline/jenkins-data/app.pid ]
+   + echo 1623
+   + nohup env DATA_DIR=/var/jenkins_home/workspace/devops-capstone-pipeline/jenkins-data JENKINS_NODE_COOKIE=dontKillMe .venv/bin/flask --app app run --host 0.0.0.0 --port 5001
+   [Pipeline] }
+   [Pipeline] // stage
+   [Pipeline] stage
+   [Pipeline] { (Verify)
+   [Pipeline] echo
+   Verifying deployed application
+   [Pipeline] sh
+   + RESPONSE=
+   + seq 1 15
+   + curl -fsS http://localhost:5001
+   + RESPONSE=Hello from Kubernetes version 3! Visits: 1
+   + break
+   + [ -z Hello from Kubernetes version 3! Visits: 1 ]
+   + echo Application response:
+   Application response:
+   + echo Hello from Kubernetes version 3! Visits: 1
+   Hello from Kubernetes version 3! Visits: 1
+   + echo 1
+   [Pipeline] archiveArtifacts
+   Archiving artifacts
+   Recording fingerprints
+   [Pipeline] }
+   [Pipeline] // stage
+   [Pipeline] }
+   [Pipeline] // withEnv
+   [Pipeline] }
+   [Pipeline] // withEnv
+   [Pipeline] }
+   [Pipeline] // node
+   [Pipeline] End of Pipeline
+   Finished: SUCCESS
+   ```
+   Testing the application
+   ```
+   docker exec jenkins curl http://localhost:5001
+   ```
+   It will show the result as Hello from Kubernetes version 3! Visits: 3
+8. Test the greeting change by changing the greeting in app.py
+   ```
+   git add app.py
+   git commit -m "Update application greeting"
+   git push
+   ```
+   After building in the jenkins again, we can test using
+   ```
+   docker exec jenkins curl http://localhost:5001
+   ```
+   We will get the updated output:\
+   Hello from Jenkins version 4! Visits: 5
+
+   <img width="1643" height="471" alt="image" src="https://github.com/user-attachments/assets/d19abf5a-e542-4775-a808-d3b7fc9d8b82" />
+
    
