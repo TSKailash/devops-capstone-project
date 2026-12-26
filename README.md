@@ -451,8 +451,12 @@ Question 10:
 
    | emptyDir | PersistentVolumeClaim |
    | --- | --- |
-| Temporary storage	| Persistent storage |
-| Created when a pod starts |	Requests storage from a PersistentVolume |
-| Deleted when the pod is removed |	Data can survive pod deletion 
-| Shared between containers in the same pod | Can be used by pods according to access mode |
+   | Temporary storage	| Persistent storage |
+   | Created when a pod starts |	Requests storage from a PersistentVolume |
+   | Deleted when the pod is removed |	Data can survive pod deletion 
+   | Shared between containers in the same pod | Can be used by pods according to access mode |\
+
+   <img width="1918" height="606" alt="image" src="https://github.com/user-attachments/assets/b10f6afe-7b33-4393-8c5f-58e242283947" />
+
+
    
