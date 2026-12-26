@@ -317,14 +317,15 @@ Question 8:
    minikube image ls
    ```
 6. Explanation: Kubernetes Components
-1. API Server\
+   
+API Server\
 The API Server is the main entry point for Kubernetes. It receives and processes requests from users and other components.
 
-2. Scheduler\
+Scheduler\
 The Scheduler decides which worker node should run a newly created pod.
 
-3. etcd\
+etcd\
 etcd is a distributed key-value store that maintains Kubernetes cluster configuration and state.
 
-4. Kubelet\
+Kubelet\
 Kubelet runs on each worker node and ensures that the containers specified in pod definitions are running properly.
