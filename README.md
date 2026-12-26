@@ -2,9 +2,13 @@
 
 Initial setup
 1. Create project directory
+   ```
    mkdir devops-final
+   ```
 2. Create starter files
+   ```
    touch app.py requirements.txt
+   ```
 3. Add the contents of app.py
    
 ```
@@ -41,3 +45,5 @@ if __name__ == "__main__":
 ```
 flask
 ```
+<img width="1505" height="436" alt="image" src="https://github.com/user-attachments/assets/03bc2636-ac60-4880-a73c-e466111b3905" />
+
