@@ -20,7 +20,7 @@ def hello():
     with open(DATA_FILE, "w") as f:
         f.write(str(count))
 
-    greeting = os.getenv("GREETING", "Hello from Kubernetes version 3")
+    greeting = os.getenv("GREETING", "Hello from Jenkins version 4")
 
     return f"{greeting}! Visits: {count}\n"
 
