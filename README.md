@@ -50,7 +50,7 @@ flask
 <img width="1918" height="52" alt="image" src="https://github.com/user-attachments/assets/5ad9466a-5cd3-4b94-abb8-94bc591cadb7" />
 
 Question 1:
-1. Backlog screenshot with 5 user stories
+1. Backlog screenshot with 6 user stories
    <img width="1918" height="907" alt="image" src="https://github.com/user-attachments/assets/241e96ac-fedc-4864-bf5a-a1d87fe1ab9e" />
 
 2. Board screenshot before completion
@@ -59,4 +59,39 @@ Question 1:
 3. Board screenshot after completion
    <img width="1918" height="896" alt="image" src="https://github.com/user-attachments/assets/377d62a4-9a28-4203-a7d0-0bdb893caa6a" />
 
-   
+Question 2:
+1. Docker version and system configuration
+   ```
+   docker --version
+   docker info
+   ```
+2. We can run nginx container named web-test with host port 8081 with the following command
+   ```
+   docker run -d --name web-test -p 8081:80 nginx:alpine
+   ```
+3. Listing the containers, its logs and can open the shell inside it using the following command
+   ```
+   docker ps
+   docker logs web-test
+   docker exec -it web-test sh
+   docker inspect web-test
+   ```
+4. To stop, restart and remove the container, the following command is used
+   ```
+   docker stop web-test
+   docker start web-test
+   docker restart web-test
+   docker rm web-test
+   ```
+5. Difference between Image and Container
+   A Docker image is a read-only template containing the application code, dependencies and instructions required to run an application.
+   A container is a running instance of a Docker image. It provides an isolated environment where the application executes.
+   Example:
+   - Image: Nginx image.
+   - Container: A running Nginx server created from that image.
+
+   <img width="1812" height="848" alt="image" src="https://github.com/user-attachments/assets/7ca54d9d-2df4-4e1d-a9c0-614a8dbc5dcc" />
+   <img width="1875" height="958" alt="image" src="https://github.com/user-attachments/assets/c1a99401-be71-47bb-b7d2-161f1949ca2c" />
+   <img width="1915" height="935" alt="image" src="https://github.com/user-attachments/assets/a65f960c-e2e2-4747-8b7c-0ff4791f370b" />
+
+
