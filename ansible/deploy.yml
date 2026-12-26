@@ -1,0 +1,54 @@
+---
+- name: Deploy Python application using Ansible
+
+  hosts: local
+  become: true
+
+  vars:
+    app_dir: /opt/hello-app
+    image_name: hello-app
+    image_tag: v2
+    app_port: 5002
+
+  tasks:
+
+    - name: Create application directory
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Copy application files
+      copy:
+        src: "{{ item }}"
+        dest: "{{ app_dir }}/"
+      loop:
+        - ../app.py
+        - ../requirements.txt
+        - ../Dockerfile
+
+    - name: Build Docker image
+      community.docker.docker_image:
+        name: "{{ image_name }}"
+        tag: "{{ image_tag }}"
+        source: build
+        build:
+          path: "{{ app_dir }}"
+
+    - name: Run application container
+      community.docker.docker_container:
+        name: ansible-web
+        image: "{{ image_name }}:{{ image_tag }}"
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "{{ app_port }}:5000"
+
+    - name: Check application URL
+      uri:
+        url: "http://localhost:{{ app_port }}"
+        status_code: 200
+      register: result
+      retries: 5
+      delay: 5
+      until: result.status == 200
