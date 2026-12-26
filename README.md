@@ -83,10 +83,10 @@ Question 2:
    docker restart web-test
    docker rm web-test
    ```
-5. Difference between Image and Container
-   A Docker image is a read-only template containing the application code, dependencies and instructions required to run an application.
-   A container is a running instance of a Docker image. It provides an isolated environment where the application executes.
-   Example:
+5. Difference between Image and Container\
+   A Docker image is a read-only template containing the application code, dependencies and instructions required to run an application.\
+   A container is a running instance of a Docker image. It provides an isolated environment where the application executes.\
+   Example:\
    - Image: Nginx image.
    - Container: A running Nginx server created from that image.
 
