@@ -46,4 +46,6 @@ if __name__ == "__main__":
 flask
 ```
 <img width="1505" height="436" alt="image" src="https://github.com/user-attachments/assets/03bc2636-ac60-4880-a73c-e466111b3905" />
+<img width="1918" height="663" alt="image" src="https://github.com/user-attachments/assets/19f37b9a-76a4-4f34-b528-aaacdf910ee6" />
+<img width="1918" height="52" alt="image" src="https://github.com/user-attachments/assets/5ad9466a-5cd3-4b94-abb8-94bc591cadb7" />
 
