@@ -261,3 +261,36 @@ Explanation on why name resolution failed on default bridge:
 
 <img width="1918" height="957" alt="image" src="https://github.com/user-attachments/assets/575c6fe1-1995-43dd-be75-a552c4622b37" />
 
+Question 7:
+1. Create required files
+   ```
+   touch docker-compose.yml .env
+   ```
+2. Configure .env and add the file contents
+   ```
+   GREETING=Hello from Docker Compose
+   ```
+3. Configure docker-compose.yml
+   <img width="1918" height="887" alt="image" src="https://github.com/user-attachments/assets/018cff03-478a-42a4-a611-44ad71356881" />
+4. Start the application
+   ```
+   docker compose up -d --build
+   ```
+5. Test both services
+   ```
+   curl http://localhost:5000
+   curl http://localhost:5003
+   ```
+
+   Building image
+   <img width="1918" height="807" alt="image" src="https://github.com/user-attachments/assets/3b8dfebd-2d17-47d2-a923-7e461688d6f7" />
+
+   Checking logs
+   <img width="1918" height="152" alt="image" src="https://github.com/user-attachments/assets/2bebea87-a992-4733-bd80-598a477193c4" />
+
+   <img width="1918" height="491" alt="image" src="https://github.com/user-attachments/assets/e90ae4c5-b09f-4d87-86c3-f54ebe5e3ce4" />
+
+   Response from both services:
+   <img width="1918" height="77" alt="image" src="https://github.com/user-attachments/assets/ac0566f5-7ab7-440c-aed3-cc7ce12fea5b" />
+
+
